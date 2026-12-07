@@ -11,6 +11,7 @@ import {
 import {
   CalendarDays,
   CheckCircle2,
+  UtensilsCrossed,
   ChevronDown,
   Clock3,
   LogOut,
@@ -37,6 +38,7 @@ import {
 import { site } from "@/data/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AdminFilterControl } from "@/components/admin/AdminFilterControl";
+import { AdminMenu } from "@/components/admin/AdminMenu";
 import { AdminSortControl } from "@/components/admin/AdminSortControl";
 
 function guestTelHref(phone: string) {
@@ -133,6 +135,7 @@ export function AdminApp({
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [page, setPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [section, setSection] = useState<"reservations" | "menu">("reservations");
   const [isMobileNav, setIsMobileNav] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const dateInputRef = useRef<HTMLInputElement>(null);
@@ -450,9 +453,27 @@ export function AdminApp({
         </div>
 
         <nav className="admin-sidebar__nav" aria-label="Admin">
-          <button type="button" className="admin-nav-item is-active">
+          <button
+            type="button"
+            className={`admin-nav-item ${section === "reservations" ? "is-active" : ""}`}
+            onClick={() => {
+              setSection("reservations");
+              setSidebarOpen(false);
+            }}
+          >
             <CalendarDays className="size-4" aria-hidden />
             Reservations
+          </button>
+          <button
+            type="button"
+            className={`admin-nav-item ${section === "menu" ? "is-active" : ""}`}
+            onClick={() => {
+              setSection("menu");
+              setSidebarOpen(false);
+            }}
+          >
+            <UtensilsCrossed className="size-4" aria-hidden />
+            Menu
           </button>
         </nav>
 
@@ -486,6 +507,8 @@ export function AdminApp({
             </button>
           ) : null}
 
+          {section === "reservations" ? (
+          <>
           <label className="admin-search">
             <Search className="size-4 text-muted" aria-hidden />
             <input
@@ -534,11 +557,16 @@ export function AdminApp({
               aria-hidden
             />
           </button>
+          </>
+          ) : (
+            <div className="min-w-0 flex-1" />
+          )}
 
           <ThemeToggle />
         </header>
 
         <div className="admin-content">
+          {section === "menu" ? <AdminMenu /> : (<>
           <div className="mb-6">
             <h1 className="font-display text-3xl text-ink md:text-4xl">
               Reservations
@@ -833,6 +861,7 @@ export function AdminApp({
               </div>
             </div>
           </div>
+          </>)}
         </div>
       </div>
     </div>

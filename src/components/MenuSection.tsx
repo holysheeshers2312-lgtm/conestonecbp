@@ -9,7 +9,7 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { formatPrice, menuCategories, type MenuItem } from "@/data/menu";
+import { formatPrice, type MenuCategory, type MenuItem } from "@/data/menu";
 import AnimatedList, { type AnimatedListItem } from "@/components/AnimatedList";
 import JellyRadio from "@/components/JellyRadio";
 import {
@@ -150,17 +150,17 @@ function MenuItemsBlock({ title, blurb, items }: MenuItemsBlockProps) {
   );
 }
 
-export function MenuSection() {
+export function MenuSection({ categories }: { categories: MenuCategory[] }) {
   const root = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
-  const [activeId, setActiveId] = useState(menuCategories[0]?.id ?? "");
+  const [activeId, setActiveId] = useState(categories[0]?.id ?? "");
   const [siteTheme, setSiteTheme] = useState<SiteTheme>("light");
   const [sortMode, setSortMode] = useState<MenuSortMode>("default");
 
   const visible = useMemo(() => {
-    if (filter === "all") return menuCategories;
-    return menuCategories.filter((c) => c.group === filter);
-  }, [filter]);
+    if (filter === "all") return categories;
+    return categories.filter((c) => c.group === filter);
+  }, [categories, filter]);
 
   const active = visible.find((c) => c.id === activeId) ?? visible[0];
   const selectedIndex = Math.max(

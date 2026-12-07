@@ -1193,6 +1193,21 @@ button.admin-stat:hover {
   min-width: 860px;
 }
 
+.admin-table--menu {
+  min-width: 0;
+}
+
+.admin-menu-field {
+  width: 100%;
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.875rem;
+}
+
 .admin-table th {
   padding: 0.85rem 0.9rem;
   border-bottom: 1px solid var(--line);

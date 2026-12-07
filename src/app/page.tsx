@@ -10,6 +10,7 @@ import { Reserve } from "@/components/Reserve";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
+import { getPublicMenu } from "@/lib/menu-store";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -42,7 +43,10 @@ const jsonLd = {
   sameAs: [site.mapsUrl],
 };
 
-export default function Home() {
+export const instant = false;
+
+export default async function Home() {
+  const menu = await getPublicMenu();
   return (
     <>
       <script
@@ -53,9 +57,9 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Intro />
-        <Featured />
-        <MenuSection />
-        <Catering />
+        <Featured dishes={menu.featured} />
+        <MenuSection categories={menu.categories} />
+        <Catering packages={menu.catering} />
         <Gallery />
         <Visit />
         <Reserve />

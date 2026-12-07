@@ -1,10 +1,15 @@
 import {
+  boolean,
+  doublePrecision,
+  index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
-  index,
 } from "drizzle-orm/pg-core";
+
+export type MenuPrice = { label: string; amount: number };
 
 export const reservations = pgTable(
   "reservations",
@@ -36,3 +41,42 @@ export const reservations = pgTable(
 
 export type ReservationRow = typeof reservations.$inferSelect;
 export type NewReservationRow = typeof reservations.$inferInsert;
+
+export const menuCategories = pgTable("menu_categories", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  group: text("group").notNull(),
+  blurb: text("blurb"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  sourcePage: integer("source_page").notNull().default(0),
+});
+
+export const menuItems = pgTable(
+  "menu_items",
+  {
+    id: text("id").primaryKey(),
+    categoryId: text("category_id").notNull(),
+    name: text("name").notNull(),
+    description: text("description"),
+    dietary: text("dietary"),
+    note: text("note"),
+    prices: jsonb("prices").$type<MenuPrice[]>().notNull(),
+    featured: boolean("featured").notNull().default(false),
+    featuredOrder: integer("featured_order").notNull().default(0),
+    sortOrder: integer("sort_order").notNull().default(0),
+    sourcePage: integer("source_page").notNull().default(0),
+  },
+  (table) => [index("menu_items_category_idx").on(table.categoryId)],
+);
+
+export const cateringPackages = pgTable("catering_packages", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  dietary: text("dietary").notNull(),
+  pricePerHead: doublePrecision("price_per_head").notNull(),
+  minPeopleNote: text("min_people_note").notNull(),
+  items: jsonb("items").$type<string[]>().notNull(),
+  surchargeNote: text("surcharge_note"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  sourcePage: integer("source_page").notNull().default(0),
+});

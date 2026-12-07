@@ -3,15 +3,14 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { formatPrice, getFeaturedDishes } from "@/data/menu";
+import { formatPrice, type MenuItem } from "@/data/menu";
 import { SectionLabel } from "@/components/SectionLabel";
 import { SectionTitle } from "@/components/SectionTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Featured() {
+export function Featured({ dishes }: { dishes: MenuItem[] }) {
   const root = useRef<HTMLElement>(null);
-  const dishes = getFeaturedDishes();
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

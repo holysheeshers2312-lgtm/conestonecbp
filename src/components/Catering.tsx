@@ -5,17 +5,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   cateringComplementary,
-  cateringPackages,
   cateringPlanningGuide,
   cateringTerms,
   formatPrice,
+  type CateringPackage,
 } from "@/data/menu";
 import { SectionLabel } from "@/components/SectionLabel";
 import { SectionTitle } from "@/components/SectionTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Catering() {
+export function Catering({ packages }: { packages: CateringPackage[] }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function Catering() {
         </p>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          {cateringPackages.map((pkg) => (
+          {packages.map((pkg) => (
             <article
               key={pkg.id}
               className="cater-card surface-card p-6 md:p-8"
